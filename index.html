@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promises in JS</title>
+</head>
+
+<body>
+    <center>
+        <h1>Promises in JS</h1>
+    </center>
+    <h3 id="result"></h3>
+
+    <script>
+        function showOne(dis) {
+            document.getElementById("result").innerHTML = dis;
+        }
+        function product(a, b) {
+            showOne(a * b);
+        }
+        let promiseOne = new Promise(function (accept, reject) {
+
+            let x = 11
+
+            if (x < 10) {
+                accept("accepted value");
+            } else {
+                reject("Invalid");
+            }
+        })
+
+        promiseOne.then(
+            function (value) { product(7, 7) },
+            function (error) { showOne(error); }
+        );
+    </script>
+</body>
+
+</html>
